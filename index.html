@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kairos ご提案 | nipponhub様 ウェブサイトデザイン更新</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;500;700;900&family=Noto+Sans+JP:wght@300;400;500;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --indigo-deep:#0E2A47;
+    --indigo:#16395C;
+    --indigo-soft:#2E5377;
+    --base:#F7F6F2;
+    --card:#FFFFFF;
+    --vermilion:#C44536;
+    --brass:#B8923C;
+    --ink:#2B2B2B;
+    --ink-soft:#5B5F63;
+    --line:#D9D5C8;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN",sans-serif;
+    color:var(--ink);
+    background:var(--base);
+    line-height:1.85;
+    overflow-x:hidden;
+  }
+  h1,h2,h3{
+    font-family:"Noto Serif JP",serif;
+    color:var(--indigo-deep);
+  }
+  .eyebrow{
+    font-family:"Space Grotesk",monospace;
+    letter-spacing:.18em;
+    font-size:.72rem;
+    color:var(--brass);
+    text-transform:uppercase;
+  }
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 28px;}
+
+  /* ===== HERO ===== */
+  .hero{
+    position:relative;
+    background:
+      radial-gradient(ellipse at 15% 20%, rgba(184,146,60,.18), transparent 45%),
+      linear-gradient(160deg,var(--indigo-deep) 0%, var(--indigo) 55%, #10314f 100%);
+    color:#F2EFE6;
+    padding:120px 0 150px;
+    overflow:hidden;
+  }
+  .hero::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background-image:
+      linear-gradient(rgba(247,246,242,.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(247,246,242,.05) 1px, transparent 1px);
+    background-size:64px 64px;
+    pointer-events:none;
+  }
+  .node-field{
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+  }
+  .node{
+    position:absolute;
+    border-radius:50%;
+    background:var(--brass);
+    box-shadow:0 0 18px 2px rgba(184,146,60,.55);
+  }
+  .thread{
+    position:absolute;
+    height:1px;
+    background:linear-gradient(90deg, transparent, rgba(247,239,220,.5), transparent);
+    transform-origin:left center;
+  }
+  .hero-inner{position:relative;z-index:2;}
+  .hero .eyebrow{color:#E7C98B;margin-bottom:22px;display:block;}
+  .hero h1{
+    font-size:clamp(2.1rem,5vw,3.6rem);
+    font-weight:900;
+    line-height:1.55;
+    letter-spacing:.02em;
+    color:#FBF9F3;
+  }
+  .hero h1 em{
+    font-style:normal;
+    color:var(--vermilion);
+    background:linear-gradient(transparent 62%, rgba(196,69,54,.35) 0%);
+  }
+  .hero p.lead{
+    margin-top:28px;
+    max-width:560px;
+    color:#D9D4C4;
+    font-size:1.02rem;
+  }
+  .hero-sign{
+    margin-top:56px;
+    display:flex;
+    align-items:center;
+    gap:16px;
+  }
+  .hero-sign .mark{
+    width:46px;height:46px;border:1px solid var(--brass);
+    border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    font-family:"Space Grotesk",monospace;
+    color:var(--brass);
+    font-size:.78rem;
+    letter-spacing:.05em;
+  }
+  .hero-sign .txt{font-size:.82rem;color:#C9C3AE;letter-spacing:.06em;}
+  .hero-sign .txt strong{display:block;color:#FBF9F3;font-size:.95rem;font-family:"Noto Serif JP",serif;}
+
+  /* ===== SECTION COMMON ===== */
+  section{padding:96px 0;}
+  .section-head{margin-bottom:56px;max-width:680px;}
+  .section-head .eyebrow{margin-bottom:14px;display:block;}
+  .section-head h2{
+    font-size:clamp(1.5rem,3.4vw,2.2rem);
+    line-height:1.6;
+  }
+  .section-head p{
+    margin-top:18px;
+    color:var(--ink-soft);
+    font-size:.96rem;
+  }
+
+  /* ===== UNDERSTANDING ===== */
+  .understand{background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+  .compare{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:24px;
+  }
+  @media(max-width:720px){.compare{grid-template-columns:1fr;}}
+  .compare-card{
+    padding:36px 30px;
+    border-radius:4px;
+    position:relative;
+  }
+  .compare-card.before{
+    background:#F1EEE6;
+    border:1px dashed #C7C0AC;
+  }
+  .compare-card.after{
+    background:var(--indigo-deep);
+    color:#F2EFE6;
+  }
+  .compare-card .tag{
+    font-family:"Space Grotesk",monospace;
+    font-size:.68rem;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+  }
+  .compare-card.before .tag{color:#A4A696;}
+  .compare-card.after .tag{color:var(--brass);}
+  .compare-card h3{
+    margin-top:12px;
+    font-size:1.2rem;
+  }
+  .compare-card.after h3{color:#F2EFE6;}
+  .compare-card ul{margin-top:18px;padding-left:1.1em;font-size:.88rem;}
+  .compare-card.before ul{color:#6B6B5F;}
+  .compare-card.after ul{color:#D9D4C4;}
+  .compare-card li{margin-bottom:8px;}
+  .compare-arrow{
+    display:flex;align-items:center;justify-content:center;
+    font-family:"Space Grotesk",monospace;
+    color:var(--vermilion);
+    font-size:1.6rem;
+    margin:0 auto;
+  }
+
+  .note-line{
+    margin-top:44px;
+    padding:26px 30px;
+    background:#FBF4EE;
+    border-left:3px solid var(--vermilion);
+    font-size:.95rem;
+    color:var(--ink);
+  }
+  .note-line strong{color:var(--indigo-deep);}
+
+  /* ===== VALUE CARDS ===== */
+  .values{background:var(--base);}
+  .value-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:22px;
+  }
+  @media(max-width:720px){.value-grid{grid-template-columns:1fr;}}
+  .value-card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:6px;
+    padding:34px 30px;
+    position:relative;
+    overflow:hidden;
+    transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .value-card:hover{
+    transform:translateY(-4px);
+    box-shadow:0 14px 30px rgba(14,42,71,.08);
+  }
+  .value-card::before{
+    content:attr(data-num);
+    position:absolute;
+    top:-10px;right:4px;
+    font-family:"Space Grotesk",monospace;
+    font-size:4.6rem;
+    font-weight:700;
+    color:rgba(14,42,71,.05);
+    line-height:1;
+  }
+  .value-card h3{
+    font-size:1.08rem;
+    margin-bottom:12px;
+    position:relative;
+    z-index:1;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .value-card h3::before{
+    content:"";
+    width:8px;height:8px;
+    background:var(--vermilion);
+    border-radius:50%;
+    display:inline-block;
+    flex-shrink:0;
+  }
+  .value-card p{
+    font-size:.88rem;
+    color:var(--ink-soft);
+    position:relative;
+    z-index:1;
+  }
+  .value-card.full{grid-column:1/-1;}
+
+  /* ===== SCHEDULE ===== */
+  .schedule{background:var(--indigo-deep);color:#F2EFE6;}
+  .schedule .section-head h2,
+  .schedule .section-head p{color:#F2EFE6;}
+  .schedule .section-head p{color:#C7C4B6;}
+  .timeline{
+    position:relative;
+    padding-left:30px;
+  }
+  .timeline::before{
+    content:"";
+    position:absolute;
+    left:7px;top:6px;bottom:6px;
+    width:1px;
+    background:linear-gradient(var(--brass), rgba(184,146,60,.15));
+  }
+  .tl-item{
+    position:relative;
+    padding-bottom:42px;
+  }
+  .tl-item:last-child{padding-bottom:0;}
+  .tl-item::before{
+    content:"";
+    position:absolute;
+    left:-30px;top:4px;
+    width:15px;height:15px;
+    border-radius:50%;
+    background:var(--indigo-deep);
+    border:2px solid var(--brass);
+  }
+  .tl-item .step{
+    font-family:"Space Grotesk",monospace;
+    color:var(--brass);
+    font-size:.72rem;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+  }
+  .tl-item h3{
+    color:#F8F5EC;
+    font-size:1.08rem;
+    margin:8px 0 8px;
+  }
+  .tl-item p{
+    color:#C7C4B6;
+    font-size:.88rem;
+    max-width:560px;
+  }
+
+  /* ===== CLOSING ===== */
+  .closing{
+    background:
+      radial-gradient(ellipse at 80% 30%, rgba(196,69,54,.08), transparent 50%),
+      var(--base);
+    text-align:center;
+    padding:110px 0 120px;
+  }
+  .closing h2{
+    font-size:clamp(1.6rem,3.8vw,2.4rem);
+    max-width:620px;
+    margin:0 auto 20px;
+    line-height:1.6;
+  }
+  .closing p.lead{
+    color:var(--ink-soft);
+    max-width:520px;
+    margin:0 auto 42px;
+    font-size:.95rem;
+  }
+  .cta-btn{
+    display:inline-block;
+    background:var(--vermilion);
+    color:#FFF9F2;
+    padding:18px 48px;
+    border-radius:3px;
+    font-size:.98rem;
+    letter-spacing:.05em;
+    position:relative;
+    box-shadow:0 10px 24px rgba(196,69,54,.3);
+    transition:transform .2s ease;
+  }
+  .cta-btn:hover{transform:translateY(-3px);}
+  .closing .meta{
+    margin-top:46px;
+    font-size:.78rem;
+    color:#9A9684;
+    letter-spacing:.04em;
+  }
+
+  footer{
+    background:var(--indigo-deep);
+    color:#A9A692;
+    text-align:center;
+    padding:30px 0;
+    font-size:.78rem;
+    letter-spacing:.05em;
+    font-family:"Space Grotesk",monospace;
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="node-field" id="nodeField"></div>
+  <div class="wrap hero-inner">
+    <span class="eyebrow">Proposal from Kairos</span>
+    <h1>情報を間引くことは、<br>伝える力を<em>結ぶ</em>こと。</h1>
+    <p class="lead">
+      nipponhub様の会社HPを拝見しました。伝えたい想いが詰まっているからこそ、
+      文章が多くなり、要点が埋もれてしまっている——そんな印象を受けました。
+      Kairosより、情報の「ハブ」としての本来の役割を取り戻す、
+      デザインリニューアルをご提案いたします。
+    </p>
+    <div class="hero-sign">
+      <div class="mark">K</div>
+      <div class="txt">ご提案者<strong>Kairos / Web制作・システム開発チーム</strong></div>
+    </div>
+  </div>
+</header>
+
+<section class="understand">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Understanding</span>
+      <h2>現状のHPを拝見して、感じたこと</h2>
+      <p>
+        1ページに情報を詰め込まれた構成は、伝えたいことが多い証拠です。
+        しかし読み手にとっては「どこを読めばいいか分からない」状態になりがちです。
+        私たちはまず、情報の“量”ではなく“構造”を整理することから始めたいと考えています。
+      </p>
+    </div>
+
+    <div class="compare">
+      <div class="compare-card before">
+        <span class="tag">Before — 現状</span>
+        <h3>情報が並列に並ぶ1ページ</h3>
+        <ul>
+          <li>文章量が多く、視線の置き場に迷う</li>
+          <li>見出しと本文のメリハリが弱い</li>
+          <li>スマホ表示での余白・改行の最適化が不十分</li>
+        </ul>
+      </div>
+      <div class="compare-card after">
+        <span class="tag">After — 提案後</span>
+        <h3>要点が結ばれ、流れで読めるページ</h3>
+        <ul>
+          <li>情報の優先順位をレイアウトで明示</li>
+          <li>見出し・余白・階層で「読む速度」を設計</li>
+          <li>PC／スマホどちらでも破綻しない表示</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="note-line">
+      <strong>Kairosの考え方：</strong>
+      デザインを変えることは、文章を削ることではありません。情報の「優先順位」と「つながり」を
+      可視化し、読む人が自然に要点へたどり着ける道筋をつくることだと考えています。
+    </div>
+  </div>
+</section>
+
+<section class="values">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">What We Offer</span>
+      <h2>Kairosがご提供できること</h2>
+      <p>既存のHTML直書き環境を活かしながら、デザイン・情報構造・実装のすべてを一貫して対応します。</p>
+    </div>
+
+    <div class="value-grid">
+      <div class="value-card" data-num="01">
+        <h3>情報構造の整理</h3>
+        <p>現行コンテンツを棚卸しし、見出し階層・優先順位を再設計。文章量はそのままでも「読みやすさ」は大きく変わります。</p>
+      </div>
+      <div class="value-card" data-num="02">
+        <h3>すっきりとしたビジュアル刷新</h3>
+        <p>会社の信頼感を損なわず、余白・タイポグラフィ・配色を整理したモダンなデザインへアップデートします。</p>
+      </div>
+      <div class="value-card" data-num="03">
+        <h3>レスポンシブ対応</h3>
+        <p>PC・タブレット・スマホそれぞれで崩れのない表示を実装。モバイル閲覧が多い昨今の前提に沿って最適化します。</p>
+      </div>
+      <div class="value-card" data-num="04">
+        <h3>HTML直書き環境への対応</h3>
+        <p>CMS化せず、現状の運用方法を尊重した形で納品。今後の軽微な更新がしやすい、シンプルなコード構成を心がけます。</p>
+      </div>
+      <div class="value-card full" data-num="05">
+        <h3>テキストベースの円滑なコミュニケーション</h3>
+        <p>進行はチャットでのやり取りを基本とし、要件確認・デザイン案の共有・修正依頼まで、スムーズで記録に残るコミュニケーションを徹底します。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="schedule">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">How We Work</span>
+      <h2>進め方・スケジュールイメージ</h2>
+      <p>2026年12月31日の納期までに十分な余裕を持ち、以下のステップで丁寧に進めます。</p>
+    </div>
+
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="step">Step 01</div>
+        <h3>ヒアリング・現状分析</h3>
+        <p>現行サイトの内容・目的・優先して伝えたい情報を整理し、ゴールを言語化します。</p>
+      </div>
+      <div class="tl-item">
+        <div class="step">Step 02</div>
+        <h3>情報設計・構成案の作成</h3>
+        <p>文章量はそのままに、見出し構成・セクション分割のラフ案を提示します。</p>
+      </div>
+      <div class="tl-item">
+        <div class="step">Step 03</div>
+        <h3>デザインカンプ作成</h3>
+        <p>配色・フォント・レイアウトを反映したデザイン案を提示し、フィードバックを反映します。</p>
+      </div>
+      <div class="tl-item">
+        <div class="step">Step 04</div>
+        <h3>実装・レスポンシブ調整</h3>
+        <p>HTML/CSSへ直接反映し、PC・スマホ双方での表示確認と微調整を行います。</p>
+      </div>
+      <div class="tl-item">
+        <div class="step">Step 05</div>
+        <h3>最終確認・納品</h3>
+        <p>ご確認いただいた上で最終ファイルを納品。公開作業のサポートも可能です。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="closing">
+  <div class="wrap">
+    <span class="eyebrow">Next Action</span>
+    <h2 style="margin-top:16px;">まずはお見積もりとご相談から、<br>始めさせてください。</h2>
+    <p class="lead">
+      過去の制作実績・ポートフォリオのご共有、そしてお見積り金額のご提示をもって
+      応募させていただきます。ご不明点はお気軽にお問い合わせください。
+    </p>
+    <a href="#" class="cta-btn">Kairosに相談・見積もりを依頼する</a>
+    <div class="meta">Kairos — Web制作・システム開発チーム ／ ご提案先：nipponhub様</div>
+  </div>
+</section>
+
+<footer>
+  KAIROS — DESIGN &amp; DEVELOPMENT TEAM
+</footer>
+
+<script>
+  const field = document.getElementById('nodeField');
+  const nodes = [
+    {x:8,y:18,s:5},{x:22,y:55,s:3},{x:38,y:12,s:4},
+    {x:55,y:40,s:6},{x:70,y:70,s:3},{x:85,y:22,s:5},
+    {x:92,y:60,s:3},{x:15,y:80,s:4},{x:62,y:85,s:3}
+  ];
+  nodes.forEach(n=>{
+    const d=document.createElement('div');
+    d.className='node';
+    d.style.left=n.x+'%';
+    d.style.top=n.y+'%';
+    d.style.width=n.s+'px';
+    d.style.height=n.s+'px';
+    field.appendChild(d);
+  });
+  const pairs = [[0,2],[2,3],[3,5],[5,6],[3,1],[1,7],[3,4],[4,8],[6,5]];
+  pairs.forEach(([a,b])=>{
+    const n1=nodes[a], n2=nodes[b];
+    const dx=(n2.x-n1.x), dy=(n2.y-n1.y);
+    const len=Math.sqrt(dx*dx+dy*dy);
+    const angle=Math.atan2(dy,dx)*180/Math.PI;
+    const line=document.createElement('div');
+    line.className='thread';
+    line.style.left=n1.x+'%';
+    line.style.top=n1.y+'%';
+    line.style.width=len+'%';
+    line.style.transform=`rotate(${angle}deg)`;
+    field.appendChild(line);
+  });
+</script>
+
+</body>
+</html>
